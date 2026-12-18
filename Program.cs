@@ -153,13 +153,60 @@
 
 
 // // Вариант 9
-int N = 10;
-int sum = 0;
+// int N = 10;
+// int sum = 0;
 
-for (int i = 1; i <= N; i++)
+// for (int i = 1; i <= N; i++)
+// {
+//     if (i % 2 == 0)
+//         sum += i;
+// }
+
+// Console.WriteLine("Сумма чётных чисел от 1 до " + N + ": " + sum);
+
+
+
+
+//Дополнительное задание.Банкомат.★★★
+int correctPin = 5555;
+int attempts = 3;
+bool access = false;
+
+while (attempts > 0)
 {
-    if (i % 2 == 0)
-        sum += i;
+    Console.Write("Введите PIN-код: ");
+    int pin = int.Parse(Console.ReadLine());
+
+    if (pin == correctPin)
+    {
+        access = true;
+        break;
+    }
+
+    attempts--;
+    Console.WriteLine($"Неверный PIN. Осталось попыток: {attempts}");
 }
 
-Console.WriteLine("Сумма чётных чисел от 1 до " + N + ": " + sum);
+if (access)
+{
+    int total = 0;
+
+    while (true)
+    {
+        Console.Write("Введите сумму снятия (0 - завершить): ");
+        int amount = int.Parse(Console.ReadLine());
+
+        if (amount == 0)
+        {
+            break;
+        }
+
+        total += amount;
+    }
+
+    Console.WriteLine($"Итоговая снятая сумма: {total}");
+}
+else
+{
+    Console.WriteLine("Карта заблокирована");
+}
